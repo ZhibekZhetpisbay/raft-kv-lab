@@ -1,0 +1,10 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.db
+*.bolt
+build_report_docx.py
+docs/rendered
+results/results.json
+results/experiment-report.md

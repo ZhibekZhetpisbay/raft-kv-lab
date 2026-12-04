@@ -1,0 +1,153 @@
+{
+  "created_at_utc": "2026-12-04T13:03:15.058+00:00",
+  "project": "raft-kv-lab",
+  "leader_failure": {
+    "experiment": "leader_failure_during_writes",
+    "started_at_utc": "2026-12-04T13:03:15.058+00:00",
+    "failed_leader": "node1",
+    "leader_before_failure": {
+      "node_id": "node1",
+      "state": "Leader",
+      "is_leader": true,
+      "leader_id": "node1",
+      "leader_address": "172.20.0.3:7000",
+      "leader_url": "http://localhost:8081",
+      "current_term": 4,
+      "commit_index": 12,
+      "applied_index": 12,
+      "last_log_index": 12,
+      "peers": {
+        "node1": "http://localhost:8081",
+        "node2": "http://localhost:8082",
+        "node3": "http://localhost:8083"
+      },
+      "raft_stats": {
+        "applied_index": "12",
+        "commit_index": "12",
+        "fsm_pending": "0",
+        "last_contact": "0",
+        "last_log_index": "12",
+        "last_log_term": "4",
+        "last_snapshot_index": "0",
+        "last_snapshot_term": "0",
+        "latest_configuration": "[{Suffrage:Voter ID:node1 Address:node1-raft:7000} {Suffrage:Voter ID:node2 Address:node2-raft:7000} {Suffrage:Voter ID:node3 Address:node3-raft:7000}]",
+        "latest_configuration_index": "0",
+        "num_peers": "2",
+        "protocol_version": "3",
+        "protocol_version_max": "3",
+        "protocol_version_min": "0",
+        "snapshot_version_max": "1",
+        "snapshot_version_min": "0",
+        "state": "Leader",
+        "term": "4"
+      }
+    },
+    "new_leader": "node3",
+    "recovery_time_ms": 5563.0,
+    "recovery_definition": "time from starting `docker compose stop` until a new leader accepts a committed PUT",
+    "write_attempts_during_failure": 5,
+    "confirmed_writes_during_failure_window": 0,
+    "failed_or_unconfirmed_attempts": 5,
+    "confirmed_write_details": [],
+    "recovery_write": {
+      "leader_id": "node3",
+      "node_id": "node3",
+      "result": {
+        "key": "write-after-leader-failure",
+        "value": "accepted-by-new-leader",
+        "index": 15
+      },
+      "status": "committed"
+    },
+    "replica_convergence": {
+      "converged": true,
+      "applied_indexes": {
+        "node1": 15,
+        "node2": 15,
+        "node3": 15
+      },
+      "keys": 6
+    },
+    "missing_or_different_confirmed_data": {},
+    "data_consistent": true
+  },
+  "network_partition": {
+    "experiment": "single_node_network_partition",
+    "started_at_utc": "2026-12-04T13:03:35.042+00:00",
+    "leader_before_partition": {
+      "node_id": "node3",
+      "state": "Leader",
+      "is_leader": true,
+      "leader_id": "node3",
+      "leader_address": "172.20.0.2:7000",
+      "leader_url": "http://localhost:8083",
+      "current_term": 5,
+      "commit_index": 15,
+      "applied_index": 15,
+      "last_log_index": 15,
+      "peers": {
+        "node1": "http://localhost:8081",
+        "node2": "http://localhost:8082",
+        "node3": "http://localhost:8083"
+      },
+      "raft_stats": {
+        "applied_index": "15",
+        "commit_index": "15",
+        "fsm_pending": "0",
+        "last_contact": "0",
+        "last_log_index": "15",
+        "last_log_term": "5",
+        "last_snapshot_index": "0",
+        "last_snapshot_term": "0",
+        "latest_configuration": "[{Suffrage:Voter ID:node1 Address:node1-raft:7000} {Suffrage:Voter ID:node2 Address:node2-raft:7000} {Suffrage:Voter ID:node3 Address:node3-raft:7000}]",
+        "latest_configuration_index": "0",
+        "num_peers": "2",
+        "protocol_version": "3",
+        "protocol_version_max": "3",
+        "protocol_version_min": "0",
+        "snapshot_version_max": "1",
+        "snapshot_version_min": "0",
+        "state": "Leader",
+        "term": "5"
+      }
+    },
+    "majority_leader_during_partition": "node3",
+    "isolated_node": "node1",
+    "isolated_put_http_status": 503,
+    "isolated_put_response": {
+      "error": "no known leader; cluster may be electing or have no quorum"
+    },
+    "isolated_node_rejected_write": true,
+    "majority_put_http_status": 200,
+    "majority_put_response": {
+      "leader_id": "node3",
+      "node_id": "node3",
+      "result": {
+        "key": "committed-by-majority-during-partition",
+        "value": "two-nodes-form-a-quorum",
+        "index": 17
+      },
+      "status": "committed"
+    },
+    "majority_read_http_status": 200,
+    "majority_read_response": {
+      "applied_index": 18,
+      "key": "committed-by-majority-during-partition",
+      "leader_id": "node3",
+      "node_id": "node3",
+      "value": "two-nodes-form-a-quorum"
+    },
+    "replica_convergence": {
+      "converged": true,
+      "applied_indexes": {
+        "node1": 18,
+        "node2": 18,
+        "node3": 18
+      },
+      "keys": 6
+    },
+    "isolated_node_has_seed_after_rejoin": true,
+    "isolated_node_has_majority_write_after_rejoin": true,
+    "data_consistent_after_rejoin": true
+  }
+}

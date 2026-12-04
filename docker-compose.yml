@@ -1,0 +1,91 @@
+name: raft-kv-lab
+
+x-kv-common: &kv-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  environment: &common-env
+    CLUSTER_NODES: "node1=node1-raft:7000,node2=node2-raft:7000,node3=node3-raft:7000"
+    PUBLIC_URLS: "node1=http://localhost:8081,node2=http://localhost:8082,node3=http://localhost:8083"
+    HTTP_ADDR: ":8080"
+    RAFT_BIND_ADDR: ":7000"
+    DATA_DIR: "/data"
+  networks:
+    - client-net
+    - raft-net
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+    start_period: 10s
+
+services:
+  node1:
+    <<: *kv-common
+    container_name: raft-kv-node1
+    environment:
+      <<: *common-env
+      NODE_ID: "node1"
+      RAFT_ADVERTISE_ADDR: "node1-raft:7000"
+      PUBLIC_URL: "http://localhost:8081"
+      BOOTSTRAP: "true"
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - node1-data:/data
+    networks:
+      client-net: {}
+      raft-net:
+        aliases: [node1-raft]
+
+  node2:
+    <<: *kv-common
+    container_name: raft-kv-node2
+    environment:
+      <<: *common-env
+      NODE_ID: "node2"
+      RAFT_ADVERTISE_ADDR: "node2-raft:7000"
+      PUBLIC_URL: "http://localhost:8082"
+      BOOTSTRAP: "false"
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - node2-data:/data
+    networks:
+      client-net: {}
+      raft-net:
+        aliases: [node2-raft]
+
+  node3:
+    <<: *kv-common
+    container_name: raft-kv-node3
+    environment:
+      <<: *common-env
+      NODE_ID: "node3"
+      RAFT_ADVERTISE_ADDR: "node3-raft:7000"
+      PUBLIC_URL: "http://localhost:8083"
+      BOOTSTRAP: "false"
+    ports:
+      - "127.0.0.1:8083:8080"
+    volumes:
+      - node3-data:/data
+    networks:
+      client-net: {}
+      raft-net:
+        aliases: [node3-raft]
+
+networks:
+  raft-net:
+    name: raft-kv-lab_raft-net
+    driver: bridge
+    internal: true
+  client-net:
+    name: raft-kv-lab_client-net
+    driver: bridge
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
